@@ -18,6 +18,8 @@ network, no input files.
 
 import os
 
+MAX_CHARS = 900
+
 ENTRY = (
     "Day 1: List 30 local gyms from Google Maps. Message each owner "
     "on WhatsApp: a 40-second video of an AI agent texting a lapsed "
@@ -38,8 +40,10 @@ ENTRY = (
 
 def entry_text():
     text = ENTRY.strip()
-    if not 1 <= len(text) <= 900:
-        raise ValueError("entry must be 1-900 characters, got %d" % len(text))
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(
+            "entry must be 1-%d characters, got %d" % (MAX_CHARS, len(text))
+        )
     return text
 
 
